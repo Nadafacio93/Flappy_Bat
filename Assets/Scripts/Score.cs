@@ -8,13 +8,21 @@ public class Score : MonoBehaviour
 
     //Aumentar a dificuladde
     private int level = 1;
-    private float proximoLevel = 10f;
+    private float proximoLevel = 30f;
 
+    public GameObject background;
+    public Material[] backgroundMaterials;
+    private int ultimoLevel = 1;
     void Update()
     {
-        if (PlayerController.Instance.gameStarted)
+        if (PlayerController.Instance.gameStarted && !GameOver.Instance.IsGameOver)
         {
             sistemaPontos();
+            if (level > ultimoLevel)
+            {
+                TrocarBackground();
+                ultimoLevel = level;
+            }
         }
     }
     private void sistemaPontos()
@@ -28,8 +36,16 @@ public class Score : MonoBehaviour
         if (score >= proximoLevel)
         {
             level++;
-            proximoLevel += 10f;
+            proximoLevel += 30f;
         }
         return level;
+    }
+
+    private void TrocarBackground()
+    {
+        if (backgroundMaterials.Length > (level -1))
+        {
+            background.GetComponent<Renderer>().material = backgroundMaterials[level - 1];
+        }
     }
 }

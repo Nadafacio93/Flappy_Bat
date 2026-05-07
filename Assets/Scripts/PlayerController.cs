@@ -47,4 +47,14 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = Vector2.down * speed;
         }
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            GameOver.Instance.MetodoGameOver("GAME OVER");
+            Destroy(gameObject);
+            Debug.Log("aq");
+        }
+    }
 }

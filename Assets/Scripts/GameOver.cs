@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameOver : MonoBehaviour
 {
     public static GameOver Instance { get; private set; }
-        public bool IsGameOver = false;
+    public bool IsGameOver = false;
     public TextMeshProUGUI textoGameOver;
 
     private void Awake()
@@ -14,6 +14,7 @@ public class GameOver : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        Instance = this;
     }
 
     public void MetodoGameOver(string texto)

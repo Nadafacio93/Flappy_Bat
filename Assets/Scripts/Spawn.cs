@@ -12,7 +12,7 @@ public class Spawn : MonoBehaviour
     public float MinimoY = -2.47f; //valor minimo do eixo Y do spawn
     private void Update()
     {
-        if (PlayerController.Instance.gameStarted)
+        if (PlayerController.Instance.gameStarted && !GameOver.Instance.IsGameOver)
         {
             timer -= Time.deltaTime; //Contador do intervalo
             if (timer <= 0f)
